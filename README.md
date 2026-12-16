@@ -2,6 +2,10 @@
 
 Simulador 3D interactivo para recorrer el entorno de Pedro Miguel y explorar el funcionamiento del pasamanos articulado. La guía explica cómo abrir el simulador y usar sus controles.
 
+**[Abrir el simulador 3D en línea](https://kellyreyespro.github.io/PASAMANOS-PEDROMIGUEL/)**
+
+Se abre en el navegador sin iniciar sesión. La primera carga puede tardar por el tamaño del simulador.
+
 ## Descargas
 
 - [Descargar el simulador en ZIP](https://github.com/kellyreyespro/PASAMANOS-PEDROMIGUEL/releases/latest/download/PASAMANOS_PEDRO_MIGUEL.zip)
