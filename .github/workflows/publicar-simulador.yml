@@ -1,0 +1,40 @@
+name: Publicar simulador en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publicar-simulador.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Descargar y verificar el simulador v1.0.0
+        shell: bash
+        run: |
+          mkdir -p site
+          curl --fail --silent --show-error --location --retry 3 --output site/index.html \
+            https://github.com/kellyreyespro/PASAMANOS-PEDROMIGUEL/releases/download/v1.0.0/PASAMANOS_PEDRO_MIGUEL.html
+          echo "308b4fd44456b055269563390aee186ae8f92d8fad3a41501e0747c456e3e175  site/index.html" | sha256sum --check
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Publicar sitio
+        id: deploy
+        uses: actions/deploy-pages@v4
